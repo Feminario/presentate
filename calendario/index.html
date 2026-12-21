@@ -40,6 +40,12 @@
     .info small { color: var(--suave); font-size: 12.5px; }
     li a.solo { flex: none; font-size: 12.5px; font-weight: 700; color: var(--azul-fuerte); }
     li.proxima { border-color: var(--azul); background: var(--rosa); }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .filtros button { font: inherit; font-size: 13px; font-weight: 700; border: 1.5px solid var(--borde); background: #fff; color: var(--azul-fuerte); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .filtros button[aria-pressed="true"] { background: var(--azul-fuerte); border-color: var(--azul-fuerte); color: #fff; }
+    h3.mes { font-size: 14px; font-weight: 800; color: var(--azul); margin: 18px 0 8px; text-transform: capitalize; }
+    h3.mes:first-of-type { margin-top: 4px; }
+    .info em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--azul-fuerte); }
     footer { text-align: center; font-size: 12px; color: var(--suave); margin-top: 22px; }
   </style>
 </head>
@@ -48,12 +54,12 @@
     <header>
       <img src="../assets/logo-nombre.png" alt="Feminario">
       <h1>Calendario del Club 365</h1>
-      <p>Las citas financieras con Andre y Tina. Sincroniza el calendario una vez y se actualiza solo.</p>
+      <p>Citas, sesiones VIP, asesorías, encuentros y graduaciones de 2027. Sincroniza el calendario una vez y se actualiza solo.</p>
     </header>
 
     <section class="tarjeta">
       <h2>Sincronizar con mi calendario</h2>
-      <p class="sub">Elige el que usas. Se agregan todos los eventos del año.</p>
+      <p class="sub">Elige el que usas. Se agregan todos los eventos del año; en cada uno verás para qué club aplica.</p>
       <a class="boton primario" id="google" target="_blank" rel="noopener">Google Calendar</a>
       <a class="boton secundario" id="apple">iPhone, Mac u Outlook</a>
       <button type="button" class="boton secundario" id="copiar">Copiar enlace para otro calendario</button>
@@ -62,9 +68,10 @@
     </section>
 
     <section class="tarjeta">
-      <h2>Próximas citas</h2>
-      <p class="sub">Último domingo de cada mes, en la mañana. La hora exacta y el enlace se confirman en el grupo de WhatsApp.</p>
-      <ul id="lista"></ul>
+      <h2>Eventos 2027, mes a mes</h2>
+      <p class="sub">Filtra por tu club. Las horas, lugares y enlaces que aún no están se confirman por correo y en el grupo de WhatsApp.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por club"></div>
+      <div id="lista"><p class="nota">Cargando eventos…</p></div>
     </section>
 
     <footer>Feminario · Autonomía financiera por y para las mujeres</footer>
@@ -73,9 +80,10 @@
   <script>
     const ICS_HOST = 'feminario.github.io/presentate/calendario/club-365-2027.ics';
     const $ = (s) => document.querySelector(s);
-    // Último domingo de cada mes de 2027 (mismas fechas del archivo .ics)
-    const CITAS = ['2027-01-31','2027-02-28','2027-03-28','2027-04-25','2027-05-30','2027-06-27','2027-07-25','2027-08-29','2027-09-26','2027-10-31','2027-11-28','2027-12-26'];
-    const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const MES_CORTO = MESES.map((m) => m.slice(0, 3));
+    const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const CLUBES = { club2: 'Club 2', club3: 'Club 3', club4: 'Club 4', membresia: 'Membresía' };
 
     $('#google').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + ICS_HOST);
     $('#apple').href = 'webcal://' + ICS_HOST;
@@ -88,17 +96,71 @@
       a.textContent = ok ? 'Enlace copiado. Pégalo en tu calendario (Desde URL).' : url;
     });
 
-    const hoy = new Date().toISOString().slice(0, 10);
-    const proxima = CITAS.find((d) => d >= hoy);
-    $('#lista').innerHTML = CITAS.map((d) => {
-      const [y, m, dia] = d.split('-').map(Number);
-      const fin = new Date(Date.UTC(y, m - 1, dia + 1)).toISOString().slice(0, 10).replace(/-/g, '');
-      const solo = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Cita financiera · Club 365')
-        + '&dates=' + d.replace(/-/g, '') + '/' + fin + '&details=' + encodeURIComponent('Cita financiera virtual con Andre y Tina. La hora exacta y el enlace se confirman en el grupo de WhatsApp.');
-      return `<li class="${d === proxima ? 'proxima' : ''}"><div class="fecha"><b>${dia}</b><span>${MESES[m - 1]}</span></div>`
-        + `<div class="info"><strong>Cita financiera · Club 365</strong><small>Domingo, en la mañana${d === proxima ? ' · la próxima' : ''}</small></div>`
-        + `<a class="solo" href="${solo}" target="_blank" rel="noopener">Agregar</a></li>`;
-    }).join('');
+    // Lee los eventos del mismo .ics que se sincroniza (una sola fuente de datos)
+    const unesc = (t) => t.replace(/\\n/g, '\n').replace(/\\([,;\\])/g, '$1');
+    function leerIcs(txt) {
+      const lineas = txt.replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+      const evs = []; let ev = null;
+      for (const l of lineas) {
+        if (l === 'BEGIN:VEVENT') ev = {};
+        else if (l === 'END:VEVENT') { evs.push(ev); ev = null; }
+        else if (ev) {
+          const i = l.indexOf(':'); if (i < 0) continue;
+          const [nombre, ...params] = l.slice(0, i).split(';'); const v = l.slice(i + 1);
+          if (nombre === 'DTSTART' || nombre === 'DTEND') { ev[nombre] = v.slice(0, 8); ev[nombre + 'H'] = v.length > 8 ? v.slice(9, 13) : null; }
+          else if (nombre === 'SUMMARY') ev.titulo = unesc(v);
+          else if (nombre === 'DESCRIPTION') ev.desc = unesc(v);
+          else if (nombre === 'X-CLUBES') ev.clubes = v.split(',');
+        }
+      }
+      return evs.filter((e) => e.DTSTART && e.titulo).sort((a, b) => a.DTSTART.localeCompare(b.DTSTART) || (a.DTSTARTH || '').localeCompare(b.DTSTARTH || ''));
+    }
+    const iso = (d) => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8);
+    const hora12 = (h) => { const n = +h.slice(0, 2), m = h.slice(2); return ((n + 11) % 12 + 1) + (m === '00' ? '' : ':' + m) + (n < 12 ? ' am' : ' pm'); };
+    function cuando(e) {
+      const f = new Date(iso(e.DTSTART) + 'T12:00:00'); // mediodía local: sin saltos de día por zona horaria
+      const finInc = e.DTENDH ? e.DTEND : (() => { const d = new Date(iso(e.DTEND) + 'T12:00:00'); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); })();
+      if (e.DTSTARTH) return DIAS[f.getDay()] + ', ' + hora12(e.DTSTARTH) + ' a ' + hora12(e.DTENDH);
+      if (finInc !== e.DTSTART) { const g = new Date(iso(finInc) + 'T12:00:00'); return 'Del ' + f.getDate() + (f.getMonth() !== g.getMonth() ? ' de ' + MESES[f.getMonth()] : '') + ' al ' + g.getDate() + ' de ' + MESES[g.getMonth()]; }
+      return DIAS[f.getDay()];
+    }
+    function enlaceGoogle(e) {
+      const ini = e.DTSTARTH ? e.DTSTART + 'T' + e.DTSTARTH + '00' : e.DTSTART;
+      const fin = e.DTENDH ? e.DTEND + 'T' + e.DTENDH + '00' : e.DTEND;
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.titulo)
+        + '&dates=' + ini + '/' + fin + (e.DTSTARTH ? '&ctz=America/Bogota' : '') + '&details=' + encodeURIComponent(e.desc || '');
+    }
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let eventos = [], filtro = 'todos';
+    const hoy = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+
+    function pintar() {
+      const vis = eventos.filter((e) => filtro === 'todos' || (e.clubes || []).includes(filtro));
+      const proxima = vis.find((e) => (e.DTEND || e.DTSTART) > hoy);
+      let mes = '', html = '';
+      for (const e of vis) {
+        const m = +e.DTSTART.slice(4, 6) - 1;
+        if (e.DTSTART.slice(0, 6) !== mes) { mes = e.DTSTART.slice(0, 6); html += `<h3 class="mes">${MESES[m]} ${e.DTSTART.slice(0, 4)}</h3><ul>`.replace(/^/, html.endsWith('</li>') ? '</ul>' : ''); }
+        const dia = +e.DTSTART.slice(6, 8);
+        const para = (e.clubes || []).length === 4 ? 'Todos los clubes y Membresía' : (e.clubes || []).map((c) => CLUBES[c]).join(' · ');
+        html += `<li class="${e === proxima ? 'proxima' : ''}"><div class="fecha"><b>${dia}</b><span>${MES_CORTO[m]}</span></div>`
+          + `<div class="info"><strong>${esc(e.titulo)}</strong><small>${esc(cuando(e))}${e === proxima ? ' · la próxima' : ''}</small><br><em>${esc(para)}</em></div>`
+          + `<a class="solo" href="${enlaceGoogle(e)}" target="_blank" rel="noopener">Agregar</a></li>`;
+      }
+      $('#lista').innerHTML = vis.length ? html + '</ul>' : '<p class="nota">No hay eventos para este filtro.</p>';
+    }
+
+    $('#filtros').innerHTML = [['todos', 'Todos'], ...Object.entries(CLUBES)].map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="${k === 'todos'}">${v}</button>`).join('');
+    $('#filtros').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return;
+      filtro = b.dataset.f;
+      document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      pintar();
+    });
+
+    fetch('club-365-2027.ics', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => { eventos = leerIcs(t); pintar(); })
+      .catch(() => { $('#lista').innerHTML = '<p class="nota">No pudimos cargar la lista. Sincroniza el calendario con los botones de arriba y verás todos los eventos allí.</p>'; });
   </script>
 </body>
 </html>
