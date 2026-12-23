@@ -50,6 +50,10 @@ add('curso-creciendo-juntas-2027-02-01', 'Inicia el curso Creciendo juntas', D(2
     desc='Iniciamos con el curso de Creciendo juntas, a las 7:00 am (hora Colombia), para organizar tus finanzas personales.')
 add('vision-board-2027-02-06', 'Creamos tu vision board con los clubes', D(2027, 2, 6), h=('100000', '120000'), clubes=['club2', 'club3', 'membresia'],
     desc='Creamos tu vision board con los clubes, sábado a las 10:00 am (hora Colombia). El enlace se comparte en el grupo de WhatsApp.')
+add('cursos-finanzas-inversiones-2027-02-01', 'Se abren los cursos de finanzas e inversiones · Club 3', D(2027, 2, 1), clubes=['club3'],
+    desc='Desde hoy tienes acceso a los cursos de finanzas e inversiones. Aplica a: Club 3.')
+add('sesion-dudas-2027-02-25', 'Sesión de dudas de los cursos · Club 3', D(2027, 2, 25), h=('183000', '193000'), clubes=['club3'],
+    desc='Sesión de dudas de los cursos de finanzas e inversiones, a las 6:30 pm (hora Colombia). El enlace se comparte en el grupo de WhatsApp. Aplica a: Club 3.')
 # Resto del año: las dos primeras semanas del mes
 for uid, titulo, mes, clubes in [
     ('asesorias-2027-04-club3', 'Club 3', 4, ['club3']),
