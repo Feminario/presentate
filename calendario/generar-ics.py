@@ -54,8 +54,6 @@ add('cursos-finanzas-inversiones-2027-02-01', 'Se abren los cursos de finanzas e
     desc='Desde hoy tienes acceso a los cursos de finanzas e inversiones. Aplica a: Club 3.')
 add('sesion-dudas-2027-02-25', 'Sesión de dudas de los cursos · Club 3', D(2027, 2, 25), h=('183000', '193000'), clubes=['club3'],
     desc='Sesión de dudas de los cursos de finanzas e inversiones, a las 6:30 pm (hora Colombia). El enlace se comparte en el grupo de WhatsApp. Aplica a: Club 3.')
-add('club-lectura-2027-01-27', 'Arranca nuestro club de lectura 📚', D(2027, 1, 27), clubes=['club2'],
-    desc='Comienza el club de lectura del Club 2. El libro, la hora y el enlace se confirman por correo y en el grupo de WhatsApp. Aplica a: Club 2.')
 add('curso-portafolio-2027-02-15', 'Abre tu curso de portafolio 💼', D(2027, 2, 15), clubes=['club2'],
     desc='Hoy empieza el curso de portafolio del Club 2: ya tienes acceso en la plataforma. Aplica a: Club 2.')
 # Resto del año: las dos primeras semanas del mes
