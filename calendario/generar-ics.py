@@ -97,7 +97,9 @@ L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Feminario//Club 365 2027//ES',
      'BEGIN:VTIMEZONE', 'TZID:America/Bogota', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
      'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0500', 'TZNAME:-05', 'END:STANDARD', 'END:VTIMEZONE']
 # Por ahora el calendario público solo publica enero y febrero 2027 (el resto queda en EVENTOS para cuando se active)
-EVENTOS = [e for e in EVENTOS if date(2027, 1, 1) <= e[2] <= date(2027, 2, 28)]
+EVENTOS = [e for e in EVENTOS if date(2027, 1, 1) <= e[2] <= date(2027, 2, 28) and 'club3' in e[5]]
+# Página solo para Club 3: cada evento se publica como Club 3
+EVENTOS = [(u, t.replace(' · Club 2 y Club 3', ' · Club 3'), i, f, h, ['club3'], d.replace('Club 2 y Club 3', 'Club 3').replace('Club 2, Club 3 y Membresía', 'Club 3')) for u, t, i, f, h, c, d in EVENTOS]
 for uid, titulo, ini, fin, h, clubes, desc in sorted(EVENTOS, key=lambda e: (e[2], e[3], e[0])):
     L += ['BEGIN:VEVENT', f'UID:{uid}@feminario.co', 'DTSTAMP:20261221T000000Z']
     if h:
