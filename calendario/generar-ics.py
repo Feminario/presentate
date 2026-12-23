@@ -54,6 +54,10 @@ add('cursos-finanzas-inversiones-2027-02-01', 'Se abren los cursos de finanzas e
     desc='Desde hoy tienes acceso a los cursos de finanzas e inversiones. Aplica a: Club 3.')
 add('sesion-dudas-2027-02-25', 'Sesión de dudas de los cursos · Club 3', D(2027, 2, 25), h=('183000', '193000'), clubes=['club3'],
     desc='Sesión de dudas de los cursos de finanzas e inversiones, a las 6:30 pm (hora Colombia). El enlace se comparte en el grupo de WhatsApp. Aplica a: Club 3.')
+add('club-lectura-2027-01-27', 'Arranca nuestro club de lectura 📚', D(2027, 1, 27), clubes=['club2'],
+    desc='Comienza el club de lectura del Club 2. El libro, la hora y el enlace se confirman por correo y en el grupo de WhatsApp. Aplica a: Club 2.')
+add('curso-portafolio-2027-02-15', 'Abre tu curso de portafolio 💼', D(2027, 2, 15), clubes=['club2'],
+    desc='Hoy empieza el curso de portafolio del Club 2: ya tienes acceso en la plataforma. Aplica a: Club 2.')
 # Resto del año: las dos primeras semanas del mes
 for uid, titulo, mes, clubes in [
     ('asesorias-2027-04-club3', 'Club 3', 4, ['club3']),
@@ -90,25 +94,29 @@ def plegar(linea):
     return '\r\n'.join(out)
 
 
-L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Feminario//Club 365 2027//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-     'X-WR-CALNAME:Club 365 · Feminario',
-     'X-WR-CALDESC:Eventos del Club 365 2027 de Feminario. Se actualiza solo.',
-     'X-WR-TIMEZONE:America/Bogota', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H',
-     'BEGIN:VTIMEZONE', 'TZID:America/Bogota', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
-     'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0500', 'TZNAME:-05', 'END:STANDARD', 'END:VTIMEZONE']
-# Por ahora el calendario público solo publica enero y febrero 2027 (el resto queda en EVENTOS para cuando se active)
-EVENTOS = [e for e in EVENTOS if date(2027, 1, 1) <= e[2] <= date(2027, 2, 28) and 'club3' in e[5]]
-# Página solo para Club 3: cada evento se publica como Club 3
-EVENTOS = [(u, t.replace(' · Club 2 y Club 3', ' · Club 3'), i, f, h, ['club3'], d.replace('Club 2 y Club 3', 'Club 3').replace('Club 2, Club 3 y Membresía', 'Club 3')) for u, t, i, f, h, c, d in EVENTOS]
-for uid, titulo, ini, fin, h, clubes, desc in sorted(EVENTOS, key=lambda e: (e[2], e[3], e[0])):
-    L += ['BEGIN:VEVENT', f'UID:{uid}@feminario.co', 'DTSTAMP:20261221T000000Z']
-    if h:
-        L += [f'DTSTART;TZID=America/Bogota:{ini:%Y%m%d}T{h[0]}', f'DTEND;TZID=America/Bogota:{fin:%Y%m%d}T{h[1]}']
-    else:
-        L += [f'DTSTART;VALUE=DATE:{ini:%Y%m%d}', f'DTEND;VALUE=DATE:{(fin + timedelta(days=1)):%Y%m%d}']
-    L += [f'SUMMARY:{esc(titulo)}', f'DESCRIPTION:{esc(desc)}', 'CATEGORIES:' + ','.join(NOMBRE[c] for c in clubes),
-          'X-CLUBES:' + ','.join(clubes), 'END:VEVENT']
-L.append('END:VCALENDAR')
-with open('club-365-2027.ics', 'w', encoding='utf-8', newline='') as f:
-    f.write('\r\n'.join(plegar(x) for x in L) + '\r\n')
-print(len(EVENTOS), 'eventos')
+
+IDX = {'club3': dict(archivo='club-365-2027.ics', nombre='Club 365 · Feminario', excluir=()),
+       'club2': dict(archivo='club-2-2027.ics', nombre='Club 2 · Feminario',
+                     excluir=('agenda-asesorias-2027-01', 'asesorias-2027-01', 'presentacion-2027-01-28', 'curso-creciendo-juntas-2027-02-01'))}
+TODOS_EV = list(EVENTOS)
+for club, cfg in IDX.items():
+    # Por ahora solo se publican enero y febrero 2027 (el resto queda en EVENTOS para cuando se active)
+    ev = [e for e in TODOS_EV if date(2027, 1, 1) <= e[2] <= date(2027, 2, 28) and club in e[5] and e[0] not in cfg['excluir']]
+    ev = [(u, t.replace(' · Club 2 y Club 3', f' · {NOMBRE[club]}'), i, f, h, [club], d.replace('Club 2 y Club 3', NOMBRE[club]).replace('Club 2, Club 3 y Membresía', NOMBRE[club])) for u, t, i, f, h, c, d in ev]
+    L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Feminario//Club 365 2027//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+         'X-WR-CALNAME:' + cfg['nombre'], 'X-WR-CALDESC:Eventos de ' + NOMBRE[club] + ' 2027 de Feminario. Se actualiza solo.',
+         'X-WR-TIMEZONE:America/Bogota', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H',
+         'BEGIN:VTIMEZONE', 'TZID:America/Bogota', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
+         'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0500', 'TZNAME:-05', 'END:STANDARD', 'END:VTIMEZONE']
+    for uid, titulo, ini, fin, h, clubes, desc in sorted(ev, key=lambda e: (e[2], e[3], e[0])):
+        L += ['BEGIN:VEVENT', f'UID:{uid}@feminario.co', 'DTSTAMP:20261221T000000Z']
+        if h:
+            L += [f'DTSTART;TZID=America/Bogota:{ini:%Y%m%d}T{h[0]}', f'DTEND;TZID=America/Bogota:{fin:%Y%m%d}T{h[1]}']
+        else:
+            L += [f'DTSTART;VALUE=DATE:{ini:%Y%m%d}', f'DTEND;VALUE=DATE:{(fin + timedelta(days=1)):%Y%m%d}']
+        L += [f'SUMMARY:{esc(titulo)}', f'DESCRIPTION:{esc(desc)}', 'CATEGORIES:' + ','.join(NOMBRE[c] for c in clubes),
+              'X-CLUBES:' + ','.join(clubes), 'END:VEVENT']
+    L.append('END:VCALENDAR')
+    with open(cfg['archivo'], 'w', encoding='utf-8', newline='') as f:
+        f.write('\r\n'.join(plegar(x) for x in L) + '\r\n')
+    print(club, len(ev), 'eventos')

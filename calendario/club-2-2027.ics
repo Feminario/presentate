@@ -1,0 +1,101 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Feminario//Club 365 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Club 2 · Feminario
+X-WR-CALDESC:Eventos de Club 2 2027 de Feminario. Se actualiza solo.
+X-WR-TIMEZONE:America/Bogota
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/Bogota
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0500
+TZNAME:-05
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:club-lectura-2027-01-27@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Arranca nuestro club de lectura 📚
+DESCRIPTION:Comienza el club de lectura del Club 2. El libro\, la hora y el
+  enlace se confirman por correo y en el grupo de WhatsApp. Aplica a: Club 
+ 2.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+BEGIN:VEVENT
+UID:vip-2027-01@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;TZID=America/Bogota:20270128T170000
+DTEND;TZID=America/Bogota:20270128T180000
+SUMMARY:Sesión VIP con Andrea y Tina · Club 365
+DESCRIPTION:Sesión VIP virtual con Andrea y Tina\, de 5:00 a 6:00 pm (hora
+  Colombia). Cupo máximo: 20 personas. Cuenta para el 70% de asistencia. E
+ l enlace se comparte en el grupo de WhatsApp.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+BEGIN:VEVENT
+UID:cierre-mes-2027-01-30@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;TZID=America/Bogota:20270130T103000
+DTEND;TZID=America/Bogota:20270130T120000
+SUMMARY:Cierre de mes de enero juntas
+DESCRIPTION:Cierre de mes de enero juntas\, sábado a las 10:30 am (hora Co
+ lombia). El enlace se comparte en el grupo de WhatsApp.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-2027-01@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Cita financiera · Club 365
+DESCRIPTION:Cita financiera virtual con Andre y Tina (último domingo del m
+ es\, en la mañana). La hora exacta y el enlace se confirman en el grupo d
+ e WhatsApp.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+BEGIN:VEVENT
+UID:vision-board-2027-02-06@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;TZID=America/Bogota:20270206T100000
+DTEND;TZID=America/Bogota:20270206T120000
+SUMMARY:Creamos tu vision board con los clubes
+DESCRIPTION:Creamos tu vision board con los clubes\, sábado a las 10:00 am
+  (hora Colombia). El enlace se comparte en el grupo de WhatsApp.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+BEGIN:VEVENT
+UID:curso-portafolio-2027-02-15@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Abre tu curso de portafolio 💼
+DESCRIPTION:Hoy empieza el curso de portafolio del Club 2: ya tienes acceso
+  en la plataforma. Aplica a: Club 2.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+BEGIN:VEVENT
+UID:cita-2027-02@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Cita financiera · Club 365
+DESCRIPTION:Cita financiera virtual con Andre y Tina (último domingo del m
+ es\, en la mañana). La hora exacta y el enlace se confirman en el grupo d
+ e WhatsApp.
+CATEGORIES:Club 2
+X-CLUBES:club2
+END:VEVENT
+END:VCALENDAR

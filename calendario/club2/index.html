@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario del Club 2 · Feminario</title>
+  <meta name="description" content="Las citas financieras del Club 365 de Feminario. Sincronízalas con tu calendario y se actualizan solas.">
+  <link rel="icon" href="../assets/isotipo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --azul:#7E84AE; --azul-fuerte:#5A6094; --lavanda:#C2CBFF; --lila:#CEA2DD; --lima:#DFF3AF; --crema:#FFEAD2; --rosa:#F9E1FF; --tinta:#2B2A47; --suave:#5E5C7A; --borde:#D9DCF2; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin:0; font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tinta); line-height:1.5;
+      background: radial-gradient(60% 50% at 55% 0%, #E6DAFA 0%, transparent 70%) fixed, radial-gradient(50% 45% at 0% 20%, #F7DDF6 0%, transparent 70%) fixed, radial-gradient(45% 45% at 100% 92%, #EEDDF3 0%, transparent 70%) fixed, #FAF7FF; }
+    .contenedor { max-width: 640px; margin: 0 auto; padding: 28px 16px 56px; }
+    header { text-align: center; }
+    header img { width: 200px; max-width: 65%; height: auto; }
+    h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.15; margin: 18px 0 6px; font-weight: 800; color: var(--azul); }
+    header p { margin: 0 auto 18px; max-width: 480px; color: var(--suave); font-weight: 500; }
+    .tarjeta { background: rgba(255,255,255,.92); border: 1px solid var(--borde); border-radius: 24px; padding: 22px 20px; box-shadow: 0 12px 34px rgba(126,132,174,.16); margin-bottom: 16px; }
+    h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; color: var(--azul); }
+    .sub { margin: 0 0 14px; color: var(--suave); font-size: 14px; }
+    .boton { display: block; width: 100%; font: inherit; font-weight: 700; font-size: 16px; border: 0; border-radius: 14px; padding: 15px 18px; cursor: pointer; text-decoration: none; text-align: center; margin-top: 10px; }
+    .primario { background: var(--azul-fuerte); color: #fff; }
+    .primario:hover { background: #4a5082; }
+    .secundario { background: var(--rosa); color: var(--azul-fuerte); }
+    .secundario:hover { background: #f1cdfb; }
+    .aviso { background: var(--lima); color: #2F3B12; font-weight: 700; font-size: 13.5px; border-radius: 12px; padding: 10px 12px; text-align: center; margin-top: 10px; }
+    .nota { font-size: 12.5px; color: var(--suave); margin: 12px 2px 0; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    li { display: flex; gap: 14px; align-items: center; border: 1.5px solid var(--borde); border-radius: 16px; padding: 12px 14px; background: #fff; }
+    .fecha { flex: none; width: 58px; text-align: center; border-radius: 12px; background: var(--crema); padding: 6px 0; line-height: 1.1; }
+    .fecha b { display: block; font-size: 22px; font-weight: 800; color: var(--azul-fuerte); }
+    .fecha span { font-size: 11px; font-weight: 700; letter-spacing: .5px; color: var(--suave); text-transform: uppercase; }
+    .info { flex: 1; min-width: 0; }
+    .info strong { display: block; font-size: 15px; }
+    .info small { color: var(--suave); font-size: 12.5px; }
+    li a.solo { flex: none; font-size: 12.5px; font-weight: 700; color: var(--azul-fuerte); }
+    li.proxima { border-color: var(--azul); background: var(--rosa); }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .filtros button { font: inherit; font-size: 13px; font-weight: 700; border: 1.5px solid var(--borde); background: #fff; color: var(--azul-fuerte); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .filtros button[aria-pressed="true"] { background: var(--azul-fuerte); border-color: var(--azul-fuerte); color: #fff; }
+    h3.mes { font-size: 14px; font-weight: 800; color: var(--azul); margin: 18px 0 8px; text-transform: capitalize; }
+    h3.mes:first-of-type { margin-top: 4px; }
+    .info em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--azul-fuerte); }
+    footer { text-align: center; font-size: 12px; color: var(--suave); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header>
+      <img src="../assets/logo-nombre.png" alt="Feminario">
+      <h1>Calendario del Club 2</h1>
+      <p>Tus eventos del Club 2 de enero y febrero de 2027. Sincroniza el calendario una vez y se actualiza solo.</p>
+    </header>
+
+    <section class="tarjeta">
+      <h2>Sincronizar con mi calendario</h2>
+      <p class="sub">Elige el que usas. Se agregan los eventos de enero y febrero.</p>
+      <a class="boton primario" id="google" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="boton secundario" id="apple">iPhone, Mac u Outlook</a>
+      <button type="button" class="boton secundario" id="copiar">Copiar enlace para otro calendario</button>
+      <div class="aviso" id="aviso" hidden></div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Eventos de enero y febrero 2027</h2>
+      <div class="filtros" id="filtros" style="display:none" role="group" aria-label="Filtrar por club"></div>
+      <div id="lista"><p class="nota">Cargando eventos…</p></div>
+    </section>
+
+    <footer>Feminario · Autonomía financiera por y para las mujeres</footer>
+  </main>
+
+  <script>
+    const ICS_HOST = 'feminario.github.io/presentate/calendario/club-2-2027.ics';
+    const $ = (s) => document.querySelector(s);
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const MES_CORTO = MESES.map((m) => m.slice(0, 3));
+    const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const CLUBES = { club2: 'Club 2', club3: 'Club 3', club4: 'Club 4', membresia: 'Membresía' };
+
+    $('#google').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + ICS_HOST);
+    $('#apple').href = 'webcal://' + ICS_HOST;
+
+    $('#copiar').addEventListener('click', async () => {
+      const url = 'https://' + ICS_HOST; let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; }
+      catch (e) { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) {} t.remove(); }
+      const a = $('#aviso'); a.hidden = false;
+      a.textContent = ok ? 'Enlace copiado. Pégalo en tu calendario (Desde URL).' : url;
+    });
+
+    // Lee los eventos del mismo .ics que se sincroniza (una sola fuente de datos)
+    const unesc = (t) => t.replace(/\\n/g, '\n').replace(/\\([,;\\])/g, '$1');
+    function leerIcs(txt) {
+      const lineas = txt.replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+      const evs = []; let ev = null;
+      for (const l of lineas) {
+        if (l === 'BEGIN:VEVENT') ev = {};
+        else if (l === 'END:VEVENT') { evs.push(ev); ev = null; }
+        else if (ev) {
+          const i = l.indexOf(':'); if (i < 0) continue;
+          const [nombre, ...params] = l.slice(0, i).split(';'); const v = l.slice(i + 1);
+          if (nombre === 'DTSTART' || nombre === 'DTEND') { ev[nombre] = v.slice(0, 8); ev[nombre + 'H'] = v.length > 8 ? v.slice(9, 13) : null; }
+          else if (nombre === 'SUMMARY') ev.titulo = unesc(v);
+          else if (nombre === 'DESCRIPTION') ev.desc = unesc(v);
+          else if (nombre === 'X-CLUBES') ev.clubes = v.split(',');
+        }
+      }
+      return evs.filter((e) => e.DTSTART && e.titulo).sort((a, b) => a.DTSTART.localeCompare(b.DTSTART) || (a.DTSTARTH || '').localeCompare(b.DTSTARTH || ''));
+    }
+    const iso = (d) => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8);
+    const hora12 = (h) => { const n = +h.slice(0, 2), m = h.slice(2); return ((n + 11) % 12 + 1) + (m === '00' ? '' : ':' + m) + (n < 12 ? ' am' : ' pm'); };
+    function cuando(e) {
+      const f = new Date(iso(e.DTSTART) + 'T12:00:00'); // mediodía local: sin saltos de día por zona horaria
+      const finInc = e.DTENDH ? e.DTEND : (() => { const d = new Date(iso(e.DTEND) + 'T12:00:00'); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); })();
+      if (e.DTSTARTH) return DIAS[f.getDay()] + ', ' + hora12(e.DTSTARTH) + ' a ' + hora12(e.DTENDH);
+      if (finInc !== e.DTSTART) { const g = new Date(iso(finInc) + 'T12:00:00'); return 'Del ' + f.getDate() + (f.getMonth() !== g.getMonth() ? ' de ' + MESES[f.getMonth()] : '') + ' al ' + g.getDate() + ' de ' + MESES[g.getMonth()]; }
+      return DIAS[f.getDay()];
+    }
+    function enlaceGoogle(e) {
+      const ini = e.DTSTARTH ? e.DTSTART + 'T' + e.DTSTARTH + '00' : e.DTSTART;
+      const fin = e.DTENDH ? e.DTEND + 'T' + e.DTENDH + '00' : e.DTEND;
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.titulo)
+        + '&dates=' + ini + '/' + fin + (e.DTSTARTH ? '&ctz=America/Bogota' : '') + '&details=' + encodeURIComponent(e.desc || '');
+    }
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let eventos = [], filtro = 'todos';
+    const hoy = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+
+    function pintar() {
+      const vis = eventos.filter((e) => filtro === 'todos' || (e.clubes || []).includes(filtro));
+      const proxima = vis.find((e) => (e.DTEND || e.DTSTART) > hoy);
+      let mes = '', html = '';
+      for (const e of vis) {
+        const m = +e.DTSTART.slice(4, 6) - 1;
+        if (e.DTSTART.slice(0, 6) !== mes) { mes = e.DTSTART.slice(0, 6); html += `<h3 class="mes">${MESES[m]} ${e.DTSTART.slice(0, 4)}</h3><ul>`.replace(/^/, html.endsWith('</li>') ? '</ul>' : ''); }
+        const dia = +e.DTSTART.slice(6, 8);
+        const para = (e.clubes || []).length === 4 ? 'Todos los clubes y Membresía' : (e.clubes || []).map((c) => CLUBES[c]).join(' · ');
+        html += `<li class="${e === proxima ? 'proxima' : ''}"><div class="fecha"><b>${dia}</b><span>${MES_CORTO[m]}</span></div>`
+          + `<div class="info"><strong>${esc(e.titulo)}</strong><small>${esc(cuando(e))}${e === proxima ? ' · la próxima' : ''}</small><br><em>${esc(para)}</em></div>`
+          + `<a class="solo" href="${enlaceGoogle(e)}" target="_blank" rel="noopener">Agregar</a></li>`;
+      }
+      $('#lista').innerHTML = vis.length ? html + '</ul>' : '<p class="nota">No hay eventos para este filtro.</p>';
+    }
+
+    $('#filtros').innerHTML = [['todos', 'Todos'], ...Object.entries(CLUBES)].map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="${k === 'todos'}">${v}</button>`).join('');
+    $('#filtros').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return;
+      filtro = b.dataset.f;
+      document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      pintar();
+    });
+
+    fetch('../club-2-2027.ics', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => { eventos = leerIcs(t); pintar(); })
+      .catch(() => { $('#lista').innerHTML = '<p class="nota">No pudimos cargar la lista. Sincroniza el calendario con los botones de arriba y verás todos los eventos allí.</p>'; });
+  </script>
+</body>
+</html>

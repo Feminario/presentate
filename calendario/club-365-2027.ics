@@ -4,7 +4,7 @@ PRODID:-//Feminario//Club 365 2027//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Club 365 · Feminario
-X-WR-CALDESC:Eventos del Club 365 2027 de Feminario. Se actualiza solo.
+X-WR-CALDESC:Eventos de Club 3 2027 de Feminario. Se actualiza solo.
 X-WR-TIMEZONE:America/Bogota
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
