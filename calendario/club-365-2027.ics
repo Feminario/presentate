@@ -20,34 +20,34 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:agenda-asesorias-2027-01@feminario.co
 DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
 SUMMARY:Abre la agenda de asesorías 1:1 · Club 2 y Club 3
-DESCRIPTION:Hoy abre la agenda para reservar tu asesoría 1:1 de enero. Apl
- ica a: Club 2 y Club 3.
+DESCRIPTION:Hoy abre la agenda para reservar tu asesoría 1:1 de enero. Las
+  asesorías son del 25 al 29 de enero. Aplica a: Club 2 y Club 3.
 CATEGORIES:Club 2,Club 3
 X-CLUBES:club2,club3
 END:VEVENT
 BEGIN:VEVENT
 UID:asesorias-2027-01@feminario.co
 DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270125
-SUMMARY:Ventana de asesorías 1:1 · Club 2 y Club 3
-DESCRIPTION:Del 11 al 24 de enero: una semana para cada club. Reserva tu cu
- po en la agenda. Aplica a: Club 2 y Club 3.
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270130
+SUMMARY:Asesorías 1:1 · Club 2 y Club 3
+DESCRIPTION:Del 25 al 29 de enero: reserva tu cupo en la agenda. Aplica a: 
+ Club 2 y Club 3.
 CATEGORIES:Club 2,Club 3
 X-CLUBES:club2,club3
 END:VEVENT
 BEGIN:VEVENT
-UID:encuentro-2027-01-23@feminario.co
+UID:presentacion-2027-01-28@feminario.co
 DTSTAMP:20261221T000000Z
-DTSTART;TZID=America/Bogota:20270123T090000
-DTEND;TZID=America/Bogota:20270123T120000
-SUMMARY:Encuentro presencial: vision board · Club 2\, Club 3 y Membresía
-DESCRIPTION:Encuentro 1 presencial para armar tu vision board\, de 9:00 am 
- a 12:00 m. El lugar se confirma por correo y WhatsApp. Aplica a: Club 2\, 
- Club 3 y Membresía.
+DTSTART;TZID=America/Bogota:20270128T183000
+DTEND;TZID=America/Bogota:20270128T193000
+SUMMARY:Presentación y contexto del Club 365
+DESCRIPTION:Reunión de presentación y contexto del Club 365\, a las 6:30 
+ pm (hora Colombia). ¡Te esperamos! El enlace se comparte en el grupo de W
+ hatsApp.
 CATEGORIES:Club 2,Club 3,Membresía
 X-CLUBES:club2,club3,membresia
 END:VEVENT
@@ -64,6 +64,17 @@ CATEGORIES:Club 2,Club 3,Club 4,Membresía
 X-CLUBES:club2,club3,club4,membresia
 END:VEVENT
 BEGIN:VEVENT
+UID:cierre-mes-2027-01-30@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;TZID=America/Bogota:20270130T103000
+DTEND;TZID=America/Bogota:20270130T120000
+SUMMARY:Cierre de mes de enero juntas
+DESCRIPTION:Cierre de mes de enero juntas\, sábado a las 10:30 am (hora Co
+ lombia). El enlace se comparte en el grupo de WhatsApp.
+CATEGORIES:Club 2,Club 3,Membresía
+X-CLUBES:club2,club3,membresia
+END:VEVENT
+BEGIN:VEVENT
 UID:cita-2027-01@feminario.co
 DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270131
@@ -74,6 +85,28 @@ DESCRIPTION:Cita financiera virtual con Andre y Tina (último domingo del m
  e WhatsApp.
 CATEGORIES:Club 2,Club 3,Club 4,Membresía
 X-CLUBES:club2,club3,club4,membresia
+END:VEVENT
+BEGIN:VEVENT
+UID:curso-creciendo-juntas-2027-02-01@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;TZID=America/Bogota:20270201T070000
+DTEND;TZID=America/Bogota:20270201T080000
+SUMMARY:Inicia el curso Creciendo juntas
+DESCRIPTION:Iniciamos con el curso de Creciendo juntas\, a las 7:00 am (hor
+ a Colombia)\, para organizar tus finanzas personales.
+CATEGORIES:Club 2,Club 3,Membresía
+X-CLUBES:club2,club3,membresia
+END:VEVENT
+BEGIN:VEVENT
+UID:vision-board-2027-02-06@feminario.co
+DTSTAMP:20261221T000000Z
+DTSTART;TZID=America/Bogota:20270206T100000
+DTEND;TZID=America/Bogota:20270206T120000
+SUMMARY:Creamos tu vision board con los clubes
+DESCRIPTION:Creamos tu vision board con los clubes\, sábado a las 10:00 am
+  (hora Colombia). El enlace se comparte en el grupo de WhatsApp.
+CATEGORIES:Club 2,Club 3,Membresía
+X-CLUBES:club2,club3,membresia
 END:VEVENT
 BEGIN:VEVENT
 UID:cita-2027-02@feminario.co

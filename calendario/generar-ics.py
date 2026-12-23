@@ -37,11 +37,19 @@ for m in range(1, 13):
         desc='Sesión VIP virtual con Andrea y Tina, de 5:00 a 6:00 pm (hora Colombia). Cupo máximo: 20 personas. Cuenta para el 70% de asistencia. El enlace se comparte en el grupo de WhatsApp.')
 
 D = date
-# Enero: abre la agenda y ventanas de asesorías (11 al 24 de enero: una semana por club)
-add('agenda-asesorias-2027-01', 'Abre la agenda de asesorías 1:1 · Club 2 y Club 3', D(2027, 1, 11), clubes=['club2', 'club3'],
-    desc='Hoy abre la agenda para reservar tu asesoría 1:1 de enero. Aplica a: Club 2 y Club 3.')
-add('asesorias-2027-01', 'Ventana de asesorías 1:1 · Club 2 y Club 3', D(2027, 1, 11), D(2027, 1, 24), clubes=['club2', 'club3'],
-    desc='Del 11 al 24 de enero: una semana para cada club. Reserva tu cupo en la agenda. Aplica a: Club 2 y Club 3.')
+# Enero y febrero 2027 (Sofi, 23 dic 2026): agenda de asesorías 1:1 del 25 al 29 de enero
+add('agenda-asesorias-2027-01', 'Abre la agenda de asesorías 1:1 · Club 2 y Club 3', D(2027, 1, 25), clubes=['club2', 'club3'],
+    desc='Hoy abre la agenda para reservar tu asesoría 1:1 de enero. Las asesorías son del 25 al 29 de enero. Aplica a: Club 2 y Club 3.')
+add('asesorias-2027-01', 'Asesorías 1:1 · Club 2 y Club 3', D(2027, 1, 25), D(2027, 1, 29), clubes=['club2', 'club3'],
+    desc='Del 25 al 29 de enero: reserva tu cupo en la agenda. Aplica a: Club 2 y Club 3.')
+add('presentacion-2027-01-28', 'Presentación y contexto del Club 365', D(2027, 1, 28), h=('183000', '193000'), clubes=['club2', 'club3', 'membresia'],
+    desc='Reunión de presentación y contexto del Club 365, a las 6:30 pm (hora Colombia). ¡Te esperamos! El enlace se comparte en el grupo de WhatsApp.')
+add('cierre-mes-2027-01-30', 'Cierre de mes de enero juntas', D(2027, 1, 30), h=('103000', '120000'), clubes=['club2', 'club3', 'membresia'],
+    desc='Cierre de mes de enero juntas, sábado a las 10:30 am (hora Colombia). El enlace se comparte en el grupo de WhatsApp.')
+add('curso-creciendo-juntas-2027-02-01', 'Inicia el curso Creciendo juntas', D(2027, 2, 1), h=('070000', '080000'), clubes=['club2', 'club3', 'membresia'],
+    desc='Iniciamos con el curso de Creciendo juntas, a las 7:00 am (hora Colombia), para organizar tus finanzas personales.')
+add('vision-board-2027-02-06', 'Creamos tu vision board con los clubes', D(2027, 2, 6), h=('100000', '120000'), clubes=['club2', 'club3', 'membresia'],
+    desc='Creamos tu vision board con los clubes, sábado a las 10:00 am (hora Colombia). El enlace se comparte en el grupo de WhatsApp.')
 # Resto del año: las dos primeras semanas del mes
 for uid, titulo, mes, clubes in [
     ('asesorias-2027-04-club3', 'Club 3', 4, ['club3']),
@@ -54,9 +62,6 @@ for uid, titulo, mes, clubes in [
     add(uid, f'Ventana de asesorías 1:1 · {titulo}', D(2027, mes, 1), D(2027, mes, 14), clubes=clubes,
         desc=f'Dos primeras semanas del mes para tu asesoría 1:1. Reserva tu cupo en la agenda. Aplica a: {aplica(clubes)}.')
 
-add('encuentro-2027-01-23', 'Encuentro presencial: vision board · Club 2, Club 3 y Membresía', D(2027, 1, 23),
-    h=('090000', '120000'), clubes=['club2', 'club3', 'membresia'],
-    desc='Encuentro 1 presencial para armar tu vision board, de 9:00 am a 12:00 m. El lugar se confirma por correo y WhatsApp. Aplica a: Club 2, Club 3 y Membresía.')
 add('festival-2027-03-13', 'Festival Feminario Bogotá · Club 2, Club 3 y Membresía', D(2027, 3, 13),
     clubes=['club2', 'club3', 'membresia'],
     desc='Festival Feminario en Bogotá y lanzamiento público de la app (Encuentro 2). La hora y el lugar se confirman por correo y WhatsApp. Aplica a: Club 2, Club 3 y Membresía.')
