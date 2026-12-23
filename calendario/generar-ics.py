@@ -56,6 +56,8 @@ add('sesion-dudas-2027-02-25', 'Sesión de dudas de los cursos · Club 3', D(202
     desc='Sesión de dudas de los cursos de finanzas e inversiones, a las 6:30 pm (hora Colombia). El enlace se comparte en el grupo de WhatsApp. Aplica a: Club 3.')
 add('curso-portafolio-2027-02-15', 'Abre tu curso de portafolio 💼', D(2027, 2, 15), clubes=['club2'],
     desc='Hoy empieza el curso de portafolio del Club 2: ya tienes acceso en la plataforma. Aplica a: Club 2.')
+add('cierre-mes-2027-02-27', 'Cierre de mes de febrero juntas', D(2027, 2, 27), h=('103000', '120000'), clubes=['club2', 'club3'],
+    desc='Cierre de mes de febrero juntas, sábado a las 10:30 am (hora Colombia). El enlace se comparte en el grupo de WhatsApp. Aplica a: Club 2 y Club 3.')
 # Resto del año: las dos primeras semanas del mes
 for uid, titulo, mes, clubes in [
     ('asesorias-2027-04-club3', 'Club 3', 4, ['club3']),
@@ -93,9 +95,9 @@ def plegar(linea):
 
 
 
-IDX = {'club3': dict(archivo='club-365-2027.ics', nombre='Club 365 · Feminario', excluir=()),
+IDX = {'club3': dict(archivo='club-365-2027.ics', nombre='Club 365 · Feminario', excluir=('cita-2027-01', 'cita-2027-02', 'vip-2027-01',)),
        'club2': dict(archivo='club-2-2027.ics', nombre='Club 2 · Feminario',
-                     excluir=('agenda-asesorias-2027-01', 'asesorias-2027-01', 'presentacion-2027-01-28', 'curso-creciendo-juntas-2027-02-01'))}
+                     excluir=('cita-2027-01', 'cita-2027-02', 'vip-2027-01', 'agenda-asesorias-2027-01', 'asesorias-2027-01', 'presentacion-2027-01-28', 'curso-creciendo-juntas-2027-02-01'))}
 TODOS_EV = list(EVENTOS)
 for club, cfg in IDX.items():
     # Por ahora solo se publican enero y febrero 2027 (el resto queda en EVENTOS para cuando se active)

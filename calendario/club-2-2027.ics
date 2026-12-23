@@ -18,18 +18,6 @@ TZNAME:-05
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:vip-2027-01@feminario.co
-DTSTAMP:20261221T000000Z
-DTSTART;TZID=America/Bogota:20270128T170000
-DTEND;TZID=America/Bogota:20270128T180000
-SUMMARY:Sesión VIP con Andrea y Tina · Club 365
-DESCRIPTION:Sesión VIP virtual con Andrea y Tina\, de 5:00 a 6:00 pm (hora
-  Colombia). Cupo máximo: 20 personas. Cuenta para el 70% de asistencia. E
- l enlace se comparte en el grupo de WhatsApp.
-CATEGORIES:Club 2
-X-CLUBES:club2
-END:VEVENT
-BEGIN:VEVENT
 UID:cierre-mes-2027-01-30@feminario.co
 DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Bogota:20270130T103000
@@ -37,18 +25,6 @@ DTEND;TZID=America/Bogota:20270130T120000
 SUMMARY:Cierre de mes de enero juntas
 DESCRIPTION:Cierre de mes de enero juntas\, sábado a las 10:30 am (hora Co
  lombia). El enlace se comparte en el grupo de WhatsApp.
-CATEGORIES:Club 2
-X-CLUBES:club2
-END:VEVENT
-BEGIN:VEVENT
-UID:cita-2027-01@feminario.co
-DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:Cita financiera · Club 365
-DESCRIPTION:Cita financiera virtual con Andre y Tina (último domingo del m
- es\, en la mañana). La hora exacta y el enlace se confirman en el grupo d
- e WhatsApp.
 CATEGORIES:Club 2
 X-CLUBES:club2
 END:VEVENT
@@ -75,14 +51,14 @@ CATEGORIES:Club 2
 X-CLUBES:club2
 END:VEVENT
 BEGIN:VEVENT
-UID:cita-2027-02@feminario.co
+UID:cierre-mes-2027-02-27@feminario.co
 DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:Cita financiera · Club 365
-DESCRIPTION:Cita financiera virtual con Andre y Tina (último domingo del m
- es\, en la mañana). La hora exacta y el enlace se confirman en el grupo d
- e WhatsApp.
+DTSTART;TZID=America/Bogota:20270227T103000
+DTEND;TZID=America/Bogota:20270227T120000
+SUMMARY:Cierre de mes de febrero juntas
+DESCRIPTION:Cierre de mes de febrero juntas\, sábado a las 10:30 am (hora 
+ Colombia). El enlace se comparte en el grupo de WhatsApp. Aplica a: Club 2
+ .
 CATEGORIES:Club 2
 X-CLUBES:club2
 END:VEVENT
