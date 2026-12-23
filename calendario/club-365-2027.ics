@@ -18,17 +18,6 @@ TZNAME:-05
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:agenda-asesorias-2027-01@feminario.co
-DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Abre la agenda de asesorías 1:1 · Club 3
-DESCRIPTION:Hoy abre la agenda para reservar tu asesoría 1:1 de enero. Las
-  asesorías son del 25 al 29 de enero. Aplica a: Club 3.
-CATEGORIES:Club 3
-X-CLUBES:club3
-END:VEVENT
-BEGIN:VEVENT
 UID:asesorias-2027-01@feminario.co
 DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270125
@@ -63,17 +52,6 @@ CATEGORIES:Club 3
 X-CLUBES:club3
 END:VEVENT
 BEGIN:VEVENT
-UID:curso-creciendo-juntas-2027-02-01@feminario.co
-DTSTAMP:20261221T000000Z
-DTSTART;TZID=America/Bogota:20270201T070000
-DTEND;TZID=America/Bogota:20270201T080000
-SUMMARY:Inicia el curso Creciendo juntas
-DESCRIPTION:Iniciamos con el curso de Creciendo juntas\, a las 7:00 am (hor
- a Colombia)\, para organizar tus finanzas personales.
-CATEGORIES:Club 3
-X-CLUBES:club3
-END:VEVENT
-BEGIN:VEVENT
 UID:cursos-finanzas-inversiones-2027-02-01@feminario.co
 DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270201
@@ -89,9 +67,9 @@ UID:vision-board-2027-02-06@feminario.co
 DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Bogota:20270206T100000
 DTEND;TZID=America/Bogota:20270206T120000
-SUMMARY:Creamos tu vision board con los clubes
-DESCRIPTION:Creamos tu vision board con los clubes\, sábado a las 10:00 am
-  (hora Colombia). El enlace se comparte en el grupo de WhatsApp.
+SUMMARY:Creamos tu vision board con el Club 3
+DESCRIPTION:Creamos tu vision board con el Club 3\, sábado a las 10:00 am 
+ (hora Colombia). El enlace se comparte en el grupo de WhatsApp.
 CATEGORIES:Club 3
 X-CLUBES:club3
 END:VEVENT

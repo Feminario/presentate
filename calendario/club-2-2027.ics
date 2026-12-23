@@ -33,9 +33,9 @@ UID:vision-board-2027-02-06@feminario.co
 DTSTAMP:20261221T000000Z
 DTSTART;TZID=America/Bogota:20270206T100000
 DTEND;TZID=America/Bogota:20270206T120000
-SUMMARY:Creamos tu vision board con los clubes
-DESCRIPTION:Creamos tu vision board con los clubes\, sábado a las 10:00 am
-  (hora Colombia). El enlace se comparte en el grupo de WhatsApp.
+SUMMARY:Creamos tu vision board con el Club 2
+DESCRIPTION:Creamos tu vision board con el Club 2\, sábado a las 10:00 am 
+ (hora Colombia). El enlace se comparte en el grupo de WhatsApp.
 CATEGORIES:Club 2
 X-CLUBES:club2
 END:VEVENT

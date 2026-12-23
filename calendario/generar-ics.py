@@ -95,14 +95,14 @@ def plegar(linea):
 
 
 
-IDX = {'club3': dict(archivo='club-365-2027.ics', nombre='Club 365 · Feminario', excluir=('cita-2027-01', 'cita-2027-02', 'vip-2027-01',)),
+IDX = {'club3': dict(archivo='club-365-2027.ics', nombre='Club 365 · Feminario', excluir=('cita-2027-01', 'cita-2027-02', 'vip-2027-01', 'curso-creciendo-juntas-2027-02-01', 'agenda-asesorias-2027-01')),
        'club2': dict(archivo='club-2-2027.ics', nombre='Club 2 · Feminario',
                      excluir=('cita-2027-01', 'cita-2027-02', 'vip-2027-01', 'agenda-asesorias-2027-01', 'asesorias-2027-01', 'presentacion-2027-01-28', 'curso-creciendo-juntas-2027-02-01'))}
 TODOS_EV = list(EVENTOS)
 for club, cfg in IDX.items():
     # Por ahora solo se publican enero y febrero 2027 (el resto queda en EVENTOS para cuando se active)
     ev = [e for e in TODOS_EV if date(2027, 1, 1) <= e[2] <= date(2027, 2, 28) and club in e[5] and e[0] not in cfg['excluir']]
-    ev = [(u, t.replace(' · Club 2 y Club 3', f' · {NOMBRE[club]}'), i, f, h, [club], d.replace('Club 2 y Club 3', NOMBRE[club]).replace('Club 2, Club 3 y Membresía', NOMBRE[club])) for u, t, i, f, h, c, d in ev]
+    ev = [(u, t.replace('con los clubes', 'con el ' + NOMBRE[club]).replace(' · Club 2 y Club 3', f' · {NOMBRE[club]}'), i, f, h, [club], d.replace('con los clubes', 'con el ' + NOMBRE[club]).replace('Club 2 y Club 3', NOMBRE[club]).replace('Club 2, Club 3 y Membresía', NOMBRE[club])) for u, t, i, f, h, c, d in ev]
     L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Feminario//Club 365 2027//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
          'X-WR-CALNAME:' + cfg['nombre'], 'X-WR-CALDESC:Eventos de ' + NOMBRE[club] + ' 2027 de Feminario. Se actualiza solo.',
          'X-WR-TIMEZONE:America/Bogota', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H',
